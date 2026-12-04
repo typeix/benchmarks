@@ -13,17 +13,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2.3.4
+    - uses: actions/checkout@v4
 
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v2.1.5
+      uses: actions/setup-node@v4
       with:
-        node-version: 14
+        node-version: 26
 
     - name: run benchmarks
       run: |
         npm install
-        npm start y 100 10 40
+        npm start -- y 100 10 40
 
     - name: compare results
       run: |

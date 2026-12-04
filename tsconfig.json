@@ -1,9 +1,10 @@
 {
   "compilerOptions": {
     "declaration": true,
-    "target": "ES2019",
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "target": "ES2024",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": "src",
     "outDir": "benchmarks",
     "sourceMap": true,
     "emitDecoratorMetadata": true,

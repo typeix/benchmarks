@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict'
 
-const program = require('commander')
+const { program } = require('commander')
 
 program
   .command('bench', 'Benchmark one, multiple or all modules.', { isDefault: true })

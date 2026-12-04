@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.bootstrap = void 0;
+exports.bootstrap = bootstrap;
 const http_1 = require("http");
 const router_1 = require("@typeix/router");
 const cluster_1 = require("./cluster");
@@ -12,6 +12,5 @@ function bootstrap() {
     let server = router.pipe((0, http_1.createServer)());
     server.listen(3000);
 }
-exports.bootstrap = bootstrap;
 (0, cluster_1.clusterNode)(bootstrap);
 //# sourceMappingURL=typeix-router.js.map

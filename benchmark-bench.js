@@ -1,6 +1,7 @@
 'use strict'
 
-const inquirer = require('inquirer')
+// inquirer is ESM-only, require() exposes its default export on .default
+const inquirer = require('inquirer').default
 const bench = require('./lib/bench')
 const { choices, list } = require('./lib/packages')
 const argv = process.argv.slice(2)

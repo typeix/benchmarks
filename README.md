@@ -1,22 +1,22 @@
 Forked from Fastify
 
 # Benchmarks
-* __Machine:__ AMD-3975wx 32c/64t 
+* __Machine:__ AMD-3975wx 32c/64t
 * __Docker:__ linux x64 | 4 vCPU | 4GB RAM
-* __Node:__ `node:20` // lts
+* __Node:__ `node:26` // lts
 * __Method:__ `autocannon -c 100 -d 40 -p 10 localhost:3000` (two rounds; one to warm-up, one to measure)
 
-## 2024 - node:20 LTS
+## 2026 - node:26 LTS
 All frameworks ware clustered and using 4 vCPU with 4BG of ram in docker environment.
 
-|                          | Version  | Router | Requests/s | Latency | Throughput/Mb |
-| :--                      |:--------:| --:    |:----------:|:-------:|:-------------:|
-| @typeix/router           |  ^8.7.0  | ✓      |   65185    |  14.99  |     9.13      |
-| fastify                  | ^4.28.0  | ✓      |   60755    |  16.18  |     11.42     |
-| @nestjs/platform-fastify | ^10.3.9  | ✓      |   55201    |  17.85  |     10.38     |
-| @typeix/resty            |  ^8.7.0  | ✓      |   48062    |  20.55  |     6.73      |
-| express                  | ^4.19.2  | ✓      |   14285    |  72.28  |     2.67      |
-| @nestjs/platform-express | ^10.3.9  | ✓      |   11489    |  89.82  |     2.90      |
+|                          | Version    | Router | Requests/s | Latency | Throughput/Mb |
+| :--                      |:----------:| --:    |:----------:|:-------:|:-------------:|
+| @typeix/router           | 9.1.0-rc.3 | ✓      |   342010   |  2.30   |     47.88     |
+| @typeix/resty            | 9.1.0-rc.3 | ✓      |   340966   |  2.34   |     47.73     |
+| express                  | ^5.3.0     | ✓      |   316216   |  2.57   |     59.13     |
+| fastify                  | ^5.12.8    | ✓      |   298990   |  2.81   |     56.21     |
+| @nestjs/platform-fastify | ^12.6.3    | ✓      |   289224   |  3.09   |     54.37     |
+| @nestjs/platform-express | ^12.6.3    | ✓      |   271776   |  3.28   |     68.49     |
 
 
 # Test Run

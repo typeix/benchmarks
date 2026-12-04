@@ -1,4 +1,4 @@
-FROM node:20
+FROM node:26
 COPY . /usr/src/app
 WORKDIR /usr/src/app
 RUN rm -fR node_modules

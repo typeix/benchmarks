@@ -1,16 +1,19 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.clusterNode = void 0;
+exports.clusterNode = clusterNode;
 const node_os_1 = require("node:os");
-const cluster = require("node:cluster");
+const node_cluster_1 = __importDefault(require("node:cluster"));
 const numCPUs = (0, node_os_1.availableParallelism)();
 function clusterNode(callback, enabled = true) {
-    if (cluster.isPrimary && enabled) {
+    if (node_cluster_1.default.isPrimary && enabled) {
         console.log(`Primary ${process.pid} is running`);
         for (let i = 0; i < numCPUs; i++) {
-            cluster.fork();
+            node_cluster_1.default.fork();
         }
-        cluster.on('exit', (worker, code, signal) => {
+        node_cluster_1.default.on('exit', (worker, code, signal) => {
             console.log(`worker ${worker.process.pid} died`);
         });
     }
@@ -19,5 +22,4 @@ function clusterNode(callback, enabled = true) {
         console.log(`Worker ${process.pid} started`);
     }
 }
-exports.clusterNode = clusterNode;
 //# sourceMappingURL=cluster.js.map

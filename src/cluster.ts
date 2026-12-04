@@ -1,5 +1,5 @@
 import {availableParallelism} from "node:os";
-const cluster = require("node:cluster");
+import cluster from "node:cluster";
 
 const numCPUs = availableParallelism();
 
