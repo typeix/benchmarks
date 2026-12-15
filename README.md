@@ -11,12 +11,14 @@ All frameworks ware clustered and using 4 vCPU with 4BG of ram in docker environ
 
 |                          | Version    | Router | Requests/s | Latency | Throughput/Mb |
 | :--                      |:----------:| --:    |:----------:|:-------:|:-------------:|
-| @typeix/resty            | ^9.1.0     | ✓      |   363974   |  2.12   |     50.96     |
-| @typeix/router           | ^9.1.0     | ✓      |   338867   |  2.30   |     47.44     |
-| express                  | ^5.3.0     | ✓      |   331290   |  2.41   |     61.95     |
-| @nestjs/platform-fastify | ^12.6.3    | ✓      |   330419   |  2.42   |     62.12     |
-| fastify                  | ^5.12.8    | ✓      |   314003   |  2.74   |     59.03     |
-| @nestjs/platform-express | ^12.6.3    | ✓      |   295770   |  3.01   |     74.53     |
+| @typeix/router                                   | ^10.0.0    | ✓      |   341958.4 |  2.36   |     47.87     |
+| @typeix/resty                                    | ^10.0.0    | ✓      |   337772.8 |  2.33   |     47.29     |
+| @typeix/resty + security/swagger                 | ^10.0.0    | ✓      |   332896   |  2.35   |     46.61     |
+| express                                          | ^5.3.0     | ✓      |   309548.8 |  2.62   |     57.88     |
+| fastify                                          | ^5.12.9    | ✓      |   303251.2 |  2.84   |     57.01     |
+| @nestjs/platform-fastify                         | ^12.7.0    | ✓      |   296126.41|  2.80   |     55.67     |
+| @nestjs/platform-express                         | ^12.7.0    | ✓      |   199948.8 |  4.49   |     50.39     |
+| @nestjs/platform-express + passport-jwt/swagger  | ^12.7.0    | ✓      |   192560   |  4.69   |     48.52     |
 
 
 # Test Run

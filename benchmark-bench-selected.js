@@ -8,7 +8,9 @@ const packages = {
     fastify: { checked: false, hasRouter: true },
     'nestjs-fastify.js': { checked: true, hasRouter: true, package: '@nestjs/platform-fastify' },
     'nestjs-express.js': { checked: true, hasRouter: true, package: '@nestjs/platform-express' },
+    'nestjs-express-secured.js': { checked: true, hasRouter: true, package: '@nestjs/platform-express' },
     'typeix-resty.js': { checked: true,  hasRouter: true, package: '@typeix/resty' },
+    'typeix-resty-secured.js': { checked: true, hasRouter: true, package: '@typeix/resty' },
     'typeix-router.js': { checked: true, hasRouter: true, package: '@typeix/router' }
 }
 const choices = [];
