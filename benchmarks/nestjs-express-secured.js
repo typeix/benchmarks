@@ -139,16 +139,16 @@ let UsersController = class UsersController {
         return [{ id: "u-1", name: "Ada" }];
     }
     create(user) {
-        return { id: "u-1", name: user.name };
+        return { id: "u-1", name: user?.name ?? "Ada" };
     }
     get(id) {
         return { id, name: "Ada" };
     }
     replace(id, user) {
-        return { id, name: user.name };
+        return { id, name: user?.name ?? "Ada" };
     }
     patch(id, user) {
-        return { id, name: user.name };
+        return { id, name: user?.name ?? "Ada" };
     }
     remove(id) {
         return { id, deleted: true };
@@ -263,7 +263,7 @@ let ProductsController = class ProductsController {
         return { id, name: "Keyboard" };
     }
     create(product) {
-        return product;
+        return product ?? { id: "p-1", name: "Keyboard" };
     }
 };
 __decorate([
@@ -305,7 +305,7 @@ let OrdersController = class OrdersController {
         return [{ id: "o-1", userId: "u-1" }];
     }
     create(order) {
-        return order;
+        return order ?? { id: "o-1", userId: "u-1" };
     }
 };
 __decorate([

@@ -7,10 +7,13 @@ const packages = {
     express: { hasRouter: true },
     fastify: { checked: false, hasRouter: true },
     'nestjs-fastify.js': { checked: true, hasRouter: true, package: '@nestjs/platform-fastify' },
+    'nestjs-fastify-security.js': { checked: true, hasRouter: true, package: '@nestjs/platform-fastify' },
     'nestjs-express.js': { checked: true, hasRouter: true, package: '@nestjs/platform-express' },
     'nestjs-express-secured.js': { checked: true, hasRouter: true, package: '@nestjs/platform-express' },
+    'nestjs-express-security.js': { checked: true, hasRouter: true, package: '@nestjs/platform-express' },
     'typeix-resty.js': { checked: true,  hasRouter: true, package: '@typeix/resty' },
     'typeix-resty-secured.js': { checked: true, hasRouter: true, package: '@typeix/resty' },
+    'typeix-resty-security.js': { checked: true, hasRouter: true, package: '@typeix/resty' },
     'typeix-router.js': { checked: true, hasRouter: true, package: '@typeix/router' }
 }
 const choices = [];
@@ -33,6 +36,7 @@ async function run() {
         all: 'n',
         connections: 100,
         pipelining: 10,
-        duration: 40
+        duration: 40,
+        rounds: 3
     }, choices)
 }

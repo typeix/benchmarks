@@ -66,7 +66,7 @@ class HealthController {
 @Controller({path: "/users"})
 class UsersController {
   @GET()
-  @Guard("inGrant('ROLE_USER')")
+  @Guard("inGrant('USER')")
   @ApiBearerAuth()
   @ApiOperation({summary: "List users"})
   @ApiQuery({name: "page", required: false, type: Number, example: 1})
@@ -77,17 +77,17 @@ class UsersController {
   }
 
   @POST()
-  @Guard("inGrant('ROLE_USER')")
+  @Guard("inGrant('USER')")
   @ApiBearerAuth()
   @ApiOperation({summary: "Create a user"})
   @ApiBody({type: CreateUserDto})
   @ApiResponse({status: 201, type: UserDto})
   create(@Body() user: CreateUserDto) {
-    return {id: "u-1", name: user.name};
+    return {id: "u-1", name: user?.name ?? "Ada"};
   }
 
   @GET("/<id>")
-  @Guard("inGrant('ROLE_USER')")
+  @Guard("inGrant('USER')")
   @ApiBearerAuth()
   @ApiOperation({summary: "Get a user"})
   @ApiParam({name: "id", example: "u-1"})
@@ -98,29 +98,29 @@ class UsersController {
   }
 
   @PUT("/<id>")
-  @Guard("inGrant('ROLE_USER')")
+  @Guard("inGrant('USER')")
   @ApiBearerAuth()
   @ApiOperation({summary: "Replace a user"})
   @ApiParam({name: "id", example: "u-1"})
   @ApiBody({type: CreateUserDto})
   @ApiResponse({status: 200, type: UserDto})
   replace(@PathParam("id") id: string, @Body() user: CreateUserDto) {
-    return {id, name: user.name};
+    return {id, name: user?.name ?? "Ada"};
   }
 
   @PATCH("/<id>")
-  @Guard("inGrant('ROLE_USER')")
+  @Guard("inGrant('USER')")
   @ApiBearerAuth()
   @ApiOperation({summary: "Patch a user"})
   @ApiParam({name: "id", example: "u-1"})
   @ApiBody({type: CreateUserDto})
   @ApiResponse({status: 200, type: UserDto})
   patch(@PathParam("id") id: string, @Body() user: CreateUserDto) {
-    return {id, name: user.name};
+    return {id, name: user?.name ?? "Ada"};
   }
 
   @DELETE("/<id>")
-  @Guard("inGrant('ROLE_USER')")
+  @Guard("inGrant('USER')")
   @ApiBearerAuth()
   @ApiOperation({summary: "Delete a user"})
   @ApiParam({name: "id", example: "u-1"})
@@ -167,7 +167,7 @@ class ProductsController {
   @ApiBody({type: ProductDto})
   @ApiResponse({status: 201, type: ProductDto})
   create(@Body() product: ProductDto) {
-    return product;
+    return product ?? {id: "p-1", name: "Keyboard"};
   }
 }
 
@@ -187,15 +187,17 @@ class OrdersController {
   @ApiBody({type: OrderDto})
   @ApiResponse({status: 201, type: OrderDto})
   create(@Body() order: OrderDto) {
-    return order;
+    return order ?? {id: "o-1", userId: "u-1"};
   }
 }
+
+const API_TOKEN = process.env.API_TOKEN ?? "benchmark-api-token";
 
 const authenticator = {
   provide: DefaultAuthenticator,
   useFactory: () => new DefaultAuthenticator()
     .add(new TokenChecker(token =>
-      token === process.env.API_TOKEN
+      token === API_TOKEN
         ? identityOf({name: "bench", grants: ["ROLE_USER", "users:read", "users:write"]})
         : null
     ))

@@ -99,16 +99,16 @@ let UsersController = class UsersController {
         return [{ id: "u-1", name: "Ada" }];
     }
     create(user) {
-        return { id: "u-1", name: user.name };
+        return { id: "u-1", name: user?.name ?? "Ada" };
     }
     get(id) {
         return { id, name: "Ada" };
     }
     replace(id, user) {
-        return { id, name: user.name };
+        return { id, name: user?.name ?? "Ada" };
     }
     patch(id, user) {
-        return { id, name: user.name };
+        return { id, name: user?.name ?? "Ada" };
     }
     remove(id) {
         return { id, deleted: true };
@@ -116,7 +116,7 @@ let UsersController = class UsersController {
 };
 __decorate([
     (0, resty_1.GET)(),
-    (0, resty_security_1.Guard)("inGrant('ROLE_USER')"),
+    (0, resty_security_1.Guard)("inGrant('USER')"),
     (0, resty_swagger_1.ApiBearerAuth)(),
     (0, resty_swagger_1.ApiOperation)({ summary: "List users" }),
     (0, resty_swagger_1.ApiQuery)({ name: "page", required: false, type: Number, example: 1 }),
@@ -128,7 +128,7 @@ __decorate([
 ], UsersController.prototype, "list", null);
 __decorate([
     (0, resty_1.POST)(),
-    (0, resty_security_1.Guard)("inGrant('ROLE_USER')"),
+    (0, resty_security_1.Guard)("inGrant('USER')"),
     (0, resty_swagger_1.ApiBearerAuth)(),
     (0, resty_swagger_1.ApiOperation)({ summary: "Create a user" }),
     (0, resty_swagger_1.ApiBody)({ type: CreateUserDto }),
@@ -140,7 +140,7 @@ __decorate([
 ], UsersController.prototype, "create", null);
 __decorate([
     (0, resty_1.GET)("/<id>"),
-    (0, resty_security_1.Guard)("inGrant('ROLE_USER')"),
+    (0, resty_security_1.Guard)("inGrant('USER')"),
     (0, resty_swagger_1.ApiBearerAuth)(),
     (0, resty_swagger_1.ApiOperation)({ summary: "Get a user" }),
     (0, resty_swagger_1.ApiParam)({ name: "id", example: "u-1" }),
@@ -153,7 +153,7 @@ __decorate([
 ], UsersController.prototype, "get", null);
 __decorate([
     (0, resty_1.PUT)("/<id>"),
-    (0, resty_security_1.Guard)("inGrant('ROLE_USER')"),
+    (0, resty_security_1.Guard)("inGrant('USER')"),
     (0, resty_swagger_1.ApiBearerAuth)(),
     (0, resty_swagger_1.ApiOperation)({ summary: "Replace a user" }),
     (0, resty_swagger_1.ApiParam)({ name: "id", example: "u-1" }),
@@ -167,7 +167,7 @@ __decorate([
 ], UsersController.prototype, "replace", null);
 __decorate([
     (0, resty_1.PATCH)("/<id>"),
-    (0, resty_security_1.Guard)("inGrant('ROLE_USER')"),
+    (0, resty_security_1.Guard)("inGrant('USER')"),
     (0, resty_swagger_1.ApiBearerAuth)(),
     (0, resty_swagger_1.ApiOperation)({ summary: "Patch a user" }),
     (0, resty_swagger_1.ApiParam)({ name: "id", example: "u-1" }),
@@ -181,7 +181,7 @@ __decorate([
 ], UsersController.prototype, "patch", null);
 __decorate([
     (0, resty_1.DELETE)("/<id>"),
-    (0, resty_security_1.Guard)("inGrant('ROLE_USER')"),
+    (0, resty_security_1.Guard)("inGrant('USER')"),
     (0, resty_swagger_1.ApiBearerAuth)(),
     (0, resty_swagger_1.ApiOperation)({ summary: "Delete a user" }),
     (0, resty_swagger_1.ApiParam)({ name: "id", example: "u-1" }),
@@ -223,7 +223,7 @@ let ProductsController = class ProductsController {
         return { id, name: "Keyboard" };
     }
     create(product) {
-        return product;
+        return product ?? { id: "p-1", name: "Keyboard" };
     }
 };
 __decorate([
@@ -264,7 +264,7 @@ let OrdersController = class OrdersController {
         return [{ id: "o-1", userId: "u-1" }];
     }
     create(order) {
-        return order;
+        return order ?? { id: "o-1", userId: "u-1" };
     }
 };
 __decorate([
@@ -290,10 +290,11 @@ OrdersController = __decorate([
     (0, resty_swagger_1.ApiTags)("orders"),
     (0, resty_1.Controller)({ path: "/orders" })
 ], OrdersController);
+const API_TOKEN = process.env.API_TOKEN ?? "benchmark-api-token";
 const authenticator = {
     provide: resty_security_1.DefaultAuthenticator,
     useFactory: () => new resty_security_1.DefaultAuthenticator()
-        .add(new resty_security_1.TokenChecker(token => token === process.env.API_TOKEN
+        .add(new resty_security_1.TokenChecker(token => token === API_TOKEN
         ? (0, resty_security_1.identityOf)({ name: "bench", grants: ["ROLE_USER", "users:read", "users:write"] })
         : null))
 };

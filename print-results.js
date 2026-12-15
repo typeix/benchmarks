@@ -20,16 +20,26 @@ packages.sort((a, b) => {
 packages.forEach(item => {
 	const name = getName(item.name);
 	const version = Reflect.get(pkg.dependencies, getDependencyName(item.name));
-	const requests = item.data.requests.average;
-	const latency = item.data.latency.average;
-	const throughput = (item. data.throughput.average / 1000000).toFixed(2);
+	const requests = formatMetric(item.data, "requests", v => v);
+	const latency = formatMetric(item.data, "latency", v => v.toFixed(2));
+	const throughput = formatMetric(item.data, "throughput", v => (v / 1000000).toFixed(2));
 	console.log(`| ${name} | ${version} | ✓ | ${requests} | ${latency} | ${throughput} |`);
 });
 
+function formatMetric(data, metric, format) {
+	const aggregation = data.aggregation && data.aggregation[metric];
+	if (aggregation) {
+		return `${format(aggregation.median)} (${format(aggregation.min)}–${format(aggregation.max)})`;
+	}
+	return format(data[metric].average);
+}
+
 function getDependencyName(value) {
-	if (value === "nestjs-express-secured") {
+	if (value === "nestjs-express-secured" || value === "nestjs-express-security") {
 		return "@nestjs/platform-express";
-	} else if (value === "typeix-resty-secured") {
+	} else if (value === "nestjs-fastify-security") {
+		return "@nestjs/platform-fastify";
+	} else if (value === "typeix-resty-secured" || value === "typeix-resty-security") {
 		return "@typeix/resty";
 	}
 	return getName(value);
@@ -38,8 +48,14 @@ function getDependencyName(value) {
 function getName(value) {
 	if (value === "nestjs-express-secured") {
 		return "@nestjs/platform-express + passport-jwt/swagger";
+	} else if (value === "nestjs-express-security") {
+		return "@nestjs/platform-express + passport-jwt";
+	} else if (value === "nestjs-fastify-security") {
+		return "@nestjs/platform-fastify + passport-jwt";
 	} else if (value === "typeix-resty-secured") {
 		return "@typeix/resty + security/swagger";
+	} else if (value === "typeix-resty-security") {
+		return "@typeix/resty + security";
 	} else if (value.indexOf("nestjs") > -1) {
 		return "@" + value.replace("-", "/platform-");
 	} else if (value.indexOf("typeix") > -1) {

@@ -120,7 +120,7 @@ class UsersController {
   @ApiBody({type: CreateUserDto})
   @ApiResponse({status: 201, type: UserDto})
   create(@Body() user: CreateUserDto): UserDto {
-    return {id: "u-1", name: user.name};
+    return {id: "u-1", name: user?.name ?? "Ada"};
   }
 
   @Get(":id")
@@ -142,7 +142,7 @@ class UsersController {
   @ApiBody({type: CreateUserDto})
   @ApiResponse({status: 200, type: UserDto})
   replace(@Param("id") id: string, @Body() user: CreateUserDto): UserDto {
-    return {id, name: user.name};
+    return {id, name: user?.name ?? "Ada"};
   }
 
   @Patch(":id")
@@ -153,7 +153,7 @@ class UsersController {
   @ApiBody({type: CreateUserDto})
   @ApiResponse({status: 200, type: UserDto})
   patch(@Param("id") id: string, @Body() user: CreateUserDto): UserDto {
-    return {id, name: user.name};
+    return {id, name: user?.name ?? "Ada"};
   }
 
   @Delete(":id")
@@ -205,7 +205,7 @@ class ProductsController {
   @ApiBody({type: ProductDto})
   @ApiResponse({status: 201, type: ProductDto})
   create(@Body() product: ProductDto): ProductDto {
-    return product;
+    return product ?? {id: "p-1", name: "Keyboard"};
   }
 }
 
@@ -226,7 +226,7 @@ class OrdersController {
   @ApiBody({type: OrderDto})
   @ApiResponse({status: 201, type: OrderDto})
   create(@Body() order: OrderDto): OrderDto {
-    return order;
+    return order ?? {id: "o-1", userId: "u-1"};
   }
 }
 
