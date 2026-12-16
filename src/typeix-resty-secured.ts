@@ -7,7 +7,7 @@ import {
   SwaggerConfiguration, pipeSwagger
 } from "@typeix/resty-swagger";
 import {
-  CurrentIdentity, DefaultAuthenticator, Guard, Identity, SecurityConfiguration, TokenChecker, identityOf
+  CurrentIdentity, DefaultAuthenticator, Guard, Identity, JwtTokenChecker, JwtVerifier, SecurityConfiguration
 } from "@typeix/resty-security";
 import {clusterNode} from "./cluster";
 
@@ -191,16 +191,12 @@ class OrdersController {
   }
 }
 
-const API_TOKEN = process.env.API_TOKEN ?? "benchmark-api-token";
+const JWT_SECRET = process.env.JWT_SECRET ?? "benchmark-jwt-secret";
 
 const authenticator = {
   provide: DefaultAuthenticator,
   useFactory: () => new DefaultAuthenticator()
-    .add(new TokenChecker(token =>
-      token === API_TOKEN
-        ? identityOf({name: "bench", grants: ["ROLE_USER", "users:read", "users:write"]})
-        : null
-    ))
+    .add(new JwtTokenChecker(new JwtVerifier({algorithms: ["HS256"], secret: JWT_SECRET})))
 };
 
 // DEFINE MODULE

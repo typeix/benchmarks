@@ -205,13 +205,11 @@ __decorate([
 OrdersController = __decorate([
     (0, resty_1.Controller)({ path: "/orders" })
 ], OrdersController);
-const API_TOKEN = process.env.API_TOKEN ?? "benchmark-api-token";
+const JWT_SECRET = process.env.JWT_SECRET ?? "benchmark-jwt-secret";
 const authenticator = {
     provide: resty_security_1.DefaultAuthenticator,
     useFactory: () => new resty_security_1.DefaultAuthenticator()
-        .add(new resty_security_1.TokenChecker(token => token === API_TOKEN
-        ? (0, resty_security_1.identityOf)({ name: "bench", grants: ["ROLE_USER", "users:read", "users:write"] })
-        : null))
+        .add(new resty_security_1.JwtTokenChecker(new resty_security_1.JwtVerifier({ algorithms: ["HS256"], secret: JWT_SECRET })))
 };
 let ApplicationModule = class ApplicationModule {
 };
