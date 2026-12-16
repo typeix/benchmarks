@@ -36,6 +36,8 @@ function getDependencyName(value) {
 		return "@nestjs/platform-fastify";
 	} else if (value === "typeix-resty-secured" || value === "typeix-resty-security") {
 		return "@typeix/resty";
+	} else if (value === "hono-secured" || value === "hono-security") {
+		return "hono";
 	}
 	return getName(value);
 }
@@ -51,6 +53,10 @@ function getName(value) {
 		return "@typeix/resty + security/swagger";
 	} else if (value === "typeix-resty-security") {
 		return "@typeix/resty + security";
+	} else if (value === "hono-secured") {
+		return "hono + jwt/swagger";
+	} else if (value === "hono-security") {
+		return "hono + jwt";
 	} else if (value.indexOf("nestjs") > -1) {
 		return "@" + value.replace("-", "/platform-");
 	} else if (value.indexOf("typeix") > -1) {
