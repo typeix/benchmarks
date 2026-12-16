@@ -37,6 +37,6 @@ async function run() {
         connections: 100,
         pipelining: 10,
         duration: 40,
-        rounds: 3
+        rounds: 5
     }, choices)
 }

@@ -9,14 +9,9 @@ const packages = fs.readdirSync(resultsPath)
 			data: JSON.parse(fs.readFileSync(resultsPath + "/" + file).toString())
 		}
 	});
-packages.sort((a, b) => {
-	if (a.data.requests.average > b.data.requests.average) {
-		return -1;
-	} else if (a.data.requests.average < b.data.requests.average) {
-		return 1;
-	}
-	return 0;
-});
+packages.sort((a, b) =>
+	a.data.latency.average - b.data.latency.average ||
+	b.data.requests.average - a.data.requests.average);
 packages.forEach(item => {
 	const name = getName(item.name);
 	const version = Reflect.get(pkg.dependencies, getDependencyName(item.name));
